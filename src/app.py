@@ -51,6 +51,18 @@ activities = {
         "max_participants": 20,
         "participants": []
     },
+    "Soccer Team": {
+        "description": "Develop soccer skills and compete in team matches",
+        "schedule": "Mondays and Thursdays, 4:00 PM - 5:30 PM",
+        "max_participants": 18,
+        "participants": []
+    },
+    "Volleyball Club": {
+        "description": "Practice volleyball techniques and play friendly games",
+        "schedule": "Tuesdays and Fridays, 3:30 PM - 5:00 PM",
+        "max_participants": 16,
+        "participants": []
+    },
     "Art Club": {
         "description": "Explore drawing, painting, and other visual art techniques",
         "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
@@ -63,6 +75,18 @@ activities = {
         "max_participants": 20,
         "participants": []
     },
+    "Music Club": {
+        "description": "Learn music theory, practice instruments, and perform together",
+        "schedule": "Mondays and Wednesdays, 3:30 PM - 4:30 PM",
+        "max_participants": 18,
+        "participants": []
+    },
+    "Photography Club": {
+        "description": "Explore photography techniques and create visual stories",
+        "schedule": "Thursdays, 3:30 PM - 5:00 PM",
+        "max_participants": 14,
+        "participants": []
+    },
     "Debate Club": {
         "description": "Build research, reasoning, and public speaking skills",
         "schedule": "Tuesdays, 3:30 PM - 4:30 PM",
@@ -72,6 +96,18 @@ activities = {
     "Science Club": {
         "description": "Explore scientific ideas through experiments and projects",
         "schedule": "Thursdays, 3:30 PM - 4:30 PM",
+        "max_participants": 16,
+        "participants": []
+    },
+    "Math Club": {
+        "description": "Solve challenging problems and explore mathematical ideas",
+        "schedule": "Mondays, 3:30 PM - 4:30 PM",
+        "max_participants": 16,
+        "participants": []
+    },
+    "Robotics Club": {
+        "description": "Design, build, and program robots to solve challenges",
+        "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
         "max_participants": 16,
         "participants": []
     }
@@ -105,3 +141,17 @@ def signup_for_activity(activity_name: str, email: str):
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
+
+
+@app.delete("/activities/{activity_name}/signup")
+def unregister_from_activity(activity_name: str, email: str):
+    """Unregister a student from an activity"""
+    if activity_name not in activities:
+        raise HTTPException(status_code=404, detail="Activity not found")
+
+    activity = activities[activity_name]
+    if email not in activity["participants"]:
+        raise HTTPException(status_code=404, detail="Student is not signed up")
+
+    activity["participants"].remove(email)
+    return {"message": f"Unregistered {email} from {activity_name}"}
